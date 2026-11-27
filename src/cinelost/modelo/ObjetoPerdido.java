@@ -1,5 +1,4 @@
 package cinelost.modelo;
-
 import java.io.Serializable;
 import java.time.LocalDate;
 public class ObjetoPerdido implements Serializable {
@@ -8,14 +7,11 @@ public class ObjetoPerdido implements Serializable {
     private String descripcion, categoria, sede, area, operador, rutaFoto;
     private LocalDate fecha;
     private EstadoObjeto estado;
-    public ObjetoPerdido(String codigo, String descripcion, String categoria,String sede, String area, LocalDate fecha, String operador, String rutaFoto) {
-        this.codigo=codigo; 
-        this.descripcion=descripcion; 
-        this.categoria=categoria;
-        this.sede=sede; this.area=area; 
-        this.fecha=fecha; this.operador=operador;
-        this.rutaFoto=rutaFoto; 
-        this.estado=EstadoObjeto.GUARDADO;
+    public ObjetoPerdido(String codigo, String descripcion, String categoria,
+            String sede, String area, LocalDate fecha, String operador, String rutaFoto) {
+        this.codigo=codigo; this.descripcion=descripcion; this.categoria=categoria;
+        this.sede=sede; this.area=area; this.fecha=fecha; this.operador=operador;
+        this.rutaFoto=rutaFoto; this.estado=EstadoObjeto.GUARDADO;
     }
     public String getCodigo(){return codigo;}
     public String getDescripcion(){return descripcion;}
