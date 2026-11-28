@@ -3,6 +3,7 @@ package cinelost.vista;
 import cinelost.modelo.Sesion;
 import cinelost.modelo.Usuario;
 import cinelost.negocio.GestorUsuarios;
+import cinelost.negocio.GestorObjetos;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,6 +17,7 @@ public class VentanaCineLost extends JFrame {
     private static final Color AZUL_BOTON = new Color(17, 76, 165);
 
     private final GestorUsuarios gestorUsuarios;
+    private final GestorObjetos gestorObjetos = new GestorObjetos();
 
     public VentanaCineLost(GestorUsuarios gestorUsuarios) {
         super("CineLost");
@@ -147,7 +149,8 @@ public class VentanaCineLost extends JFrame {
 
     private void mostrarInicio(Usuario usuario) {
         Sesion sesion = new Sesion(usuario);
-        PnlRegistro panelRegistro = new PnlRegistro(sesion);
+        PnlRegistro panelRegistro = new PnlRegistro(sesion, gestorObjetos);
+        PnlBusqueda panelBusqueda = new PnlBusqueda(sesion, gestorObjetos);
 
         // Operador y sede de la sesión actual.
         JLabel operador = new JLabel("Operador: " + usuario.nombre());
@@ -162,6 +165,7 @@ public class VentanaCineLost extends JFrame {
             String sedeElegida = (String) selectorSede.getSelectedItem();
             sesion.cambiarSede(sedeElegida);
             panelRegistro.actualizarSede();
+            panelBusqueda.actualizarSede();
         });
 
         JLabel etiquetaSede = new JLabel("Sede:");
@@ -208,8 +212,7 @@ public class VentanaCineLost extends JFrame {
         // Pestañas del sistema.
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("Registro", panelRegistro);
-        pestanas.addTab("Búsqueda",
-                new JLabel("Buscar y editar objetos", SwingConstants.CENTER));
+        pestanas.addTab("Búsqueda", panelBusqueda);
         pestanas.addTab("Reclamaciones",
                 new JLabel("Atender reclamos y devoluciones", SwingConstants.CENTER));
         pestanas.addTab("Historial",
